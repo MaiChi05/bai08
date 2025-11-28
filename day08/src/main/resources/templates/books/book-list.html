@@ -9,54 +9,114 @@
 
     <style>
         :root {
-            --primary-color: #0d6efd;
-            --secondary-bg: #f8f9fa;
+            --primary-pink: #e91e63;      /* Hồng đậm - Màu chủ đạo */
+            --light-pink: #f8bbd0;        /* Hồng nhạt - Dùng cho nền */
+            --accent-purple: #9c27b0;     /* Tím - Màu nhấn cho Edit */
+            --background-body: #fce4ec;   /* Nền siêu nhạt */
+            --card-bg: #ffffff;
+            --text-dark: #333;
+            --table-header-bg: #f48fb1;   /* Hồng trung bình cho Header */
+            --table-header-color: #ffffff;
+            --badge-author-bg: #8e24aa;   /* Tím đậm cho Author */
+            --add-button-blue: #03a9f4;   /* XANH DA TRỜI NHẠT - Màu mới cho nút Add */
         }
 
         body {
-            background: var(--secondary-bg);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-body);
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1300px;
         }
 
+        /* Thẻ Card */
         .card {
-            border: none;
-            border-radius: 0.75rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--light-pink);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.1);
+            background-color: var(--card-bg);
         }
 
+        /* Tiêu đề */
+        .h1, .text-primary {
+            color: var(--primary-pink) !important;
+            font-weight: 700;
+        }
+
+        /* Nút Add New Book (MÀU XANH DA TRỜI NHẠT MỚI) */
+        .btn-primary {
+            background-color: var(--add-button-blue) !important;
+            border-color: var(--add-button-blue) !important;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #039be5 !important;
+            border-color: #039be5 !important;
+        }
+
+        /* Bảng */
         .table thead th {
+            background-color: var(--table-header-bg) !important;
+            color: var(--table-header-color) !important;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
-            border-bottom: 2px solid #343a40; /* Đổi màu viền dưới cho thead */
+            letter-spacing: 0.03em;
+            border-top: none;
+            border-bottom: 2px solid var(--light-pink);
+            padding: 1rem 0.75rem;
         }
 
-        .table-dark {
-            background-color: #343a40;
+        /* Bo tròn cho thead */
+        .table thead tr:first-child th:first-child { border-top-left-radius: 1rem; }
+        .table thead tr:first-child th:last-child { border-top-right-radius: 1rem; }
+        .card-body { padding: 0 !important; }
+
+        .table tbody tr {
+            transition: background-color 0.2s;
+        }
+        .table-hover tbody tr:hover {
+            background-color: #fce7f2;
+            box-shadow: 0 2px 8px rgba(233, 30, 99, 0.05);
+        }
+
+        /* Dữ liệu hàng */
+        .table td {
+            padding: 1rem 0.75rem;
+            border-top: 1px solid #f3e5f5;
+        }
+
+        /* Author Badges - Tím Accent */
+        .badge.bg-info {
+            background-color: var(--badge-author-bg) !important;
+            color: white !important;
+            font-weight: 500;
+            padding: 0.5em 0.8em;
+            border-radius: 0.5rem;
+        }
+
+        /* Trạng thái */
+        .badge.bg-success { background-color: #4caf50 !important; }
+        .badge.bg-secondary { background-color: #a0a0a0 !important; }
+
+        /* Giá tiền */
+        .text-success { color: var(--primary-pink) !important; font-weight: 600 !important; }
+
+        /* Nút Actions */
+        .btn-warning {
+            background-color: var(--accent-purple); /* Nút Edit: Tím */
+            border-color: var(--accent-purple);
             color: white;
         }
-
-        .table-hover tbody tr:hover {
-            background-color: #e9ecef; /* Màu nền khi hover */
-            cursor: pointer;
-            transform: translateY(-1px);
-            transition: all 0.2s ease-in-out;
+        .btn-warning:hover {
+            background-color: #7b1fa2;
+            border-color: #7b1fa2;
         }
-
-        /* Tùy chỉnh cho cột Actions */
-        .table td:last-child {
-            white-space: nowrap; /* Ngăn các nút bị xuống dòng */
+        .btn-danger {
+            background-color: #f44336; /* Nút Delete: Đỏ */
+            border-color: #f44336;
         }
-
-        /* Tùy chỉnh cho Author badges */
-        .badge.bg-info {
-            background-color: #20c997!important;
-        }
-
     </style>
 </head>
 <body style="background: #f0f2f5">
